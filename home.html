@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anti Bot Protection</title>
+
+<link rel="stylesheet" href="main2.css">
+</head>
+<body>
+
+<div id="overlay">
+
+    <div class="modal">
+
+        <h2>Verification Required</h2>
+
+        <p>
+            Complete verification before accessing the site.
+        </p>
+
+        <canvas id="captchaCanvas"
+                width="240"
+                height="80">
+        </canvas>
+
+        <br>
+
+        <input
+            type="text"
+            id="captchaInput"
+            placeholder="Captcha code">
+
+        <input
+            type="text"
+            id="website"
+            class="honeypot">
+
+        <br>
+
+        <label>
+            <input
+                type="checkbox"
+                id="humanCheck">
+            I am human
+        </label>
+
+        <br>
+
+        <button id="refresh">
+            Refresh Captcha
+        </button>
+
+        <button id="verifyBtn">
+            Verify
+        </button>
+
+        <p id="message"></p>
+
+    </div>
+
+</div>
+
+<div id="content">
+
+    <h1>Secure Website</h1>
+
+    <p>
+        Protected content appears after verification.
+    </p>
+
+</div>
+<form id="loginForm" method="post" th:action="@{/login}">
+
+    <!-- Your username and password inputs -->
+
+    <canvas id="captchaCanvas"
+            width="190"
+            height="55">
+    </canvas>
+
+    <input type="text"
+           id="captchaInput"
+           placeholder="Enter CAPTCHA"
+           autocomplete="off"
+           required>
+
+    <button type="button" id="refresh">
+        Refresh CAPTCHA
+    </button>
+
+    <label>
+        <input type="checkbox" id="humanCheck">
+        I am human
+    </label>
+
+    <!-- Honeypot -->
+    <input type="text"
+           id="website"
+           name="website"
+           tabindex="-1"
+           autocomplete="off"
+           style="position:absolute;left:-9999px">
+
+    <p id="message" aria-live="polite"></p>
+
+    <button id="loginBtn"
+            type="submit"
+            disabled>
+        Login
+    </button>
+
+</form>
+
+<script th:src="@{/js/captcha.js}"
+        defer></script>
+<script src="main2.js"></script>
+
+</body>
+</html>
